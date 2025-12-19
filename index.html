@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAM ZALE | PA MUFULIRA</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23FFFFFF'/><text x='50%' y='50%' font-size='70' text-anchor='middle' alignment-baseline='middle' font-family='Arial' fill='%23FF0000'>100</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto+Condensed:wght@300;400;700&family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #CC0000;
+            --dark-red: #990000;
+            --light-red: #FF3333;
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray: #F5F5F5;
+            --dark-gray: #111111;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Roboto Condensed', 'Arial', sans-serif;
+            font-weight: 400;
+            padding-top: 70px;
+            padding-bottom: 100px;
+        }
+        
+        /* FONT SYSTEM */
+        h1, h2, h3, h4, .logo, .section-title, .logo-main {
+            font-family: 'Archivo Black', 'Impact', 'Arial Black', sans-serif;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        
+        .logo-subtitle, .nav-links a, .btn, .footer-links a, .card-title, .player-title {
+            font-family: 'Oswald', 'Arial', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .commander-info h3, .commander-title {
+            font-family: 'Anton', 'Impact', sans-serif;
+            letter-spacing: 1.5px;
+        }
+        
+        .commander-description, .commander-quote, .card-artist, .player-artist, .copyright {
+            font-family: 'Roboto Condensed', 'Arial', sans-serif;
+        }
+        
+        .progress-time, .user-info span {
+            font-family: 'Rajdhani', 'Arial', sans-serif;
+            font-weight: 500;
+        }
+        
+        .btn, .nav-links a {
+            font-family: 'Kanit', 'Oswald', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Mobile-First Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 15px 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(204, 0, 0, 0.15);
+            border-bottom: 3px solid var(--primary-red);
+        }
+        
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            line-height: 0.9;
+        }
+        
+        .logo-main {
+            font-size: 1.6rem;
+            color: var(--primary-red);
+        }
+        
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: var(--black);
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1002;
+        }
+        
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--primary-red);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* Mobile Navigation Menu */
+        .nav-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-top: 2px solid var(--primary-red);
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .nav-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .nav-links li {
+            border-bottom: 1px solid var(--gray);
+            padding-bottom: 15px;
+        }
+        
+        .nav-links li:last-child {
+            border-bottom: none;
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            color: var(--primary-red);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 10px 0;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--dark-red);
+            transform: translateX(10px);
+        }
+        
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: none;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Section Styles */
+        .section-title {
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-red);
+            color: var(--primary-red);
+            position: relative;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--primary-red);
+        }
+        
+        /* Commander Section */
+        .commander-section {
+            background: var(--gray);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 3px solid var(--primary-red);
+            box-shadow: 0 5px 15px rgba(204, 0, 0, 0.1);
+        }
+        
+        .commander-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .commander-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid var(--primary-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .commander-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .commander-info {
+            width: 100%;
+        }
+        
+        .commander-info h3 {
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .commander-title {
+            font-size: 1.1rem;
+            color: var(--dark-red);
+            margin-bottom: 15px;
+            font-weight: 400;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-red);
+            padding-bottom: 8px;
+            display: block;
+        }
+        
+        .commander-description {
+            color: var(--dark-gray);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+        
+        .commander-quote {
+            background: var(--white);
+            padding: 15px;
+            border-left: 4px solid var(--primary-red);
+            margin-top: 15px;
+            border-radius: 6px;
+            font-style: italic;
+            color: var(--dark-gray);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Grid Layouts for Mobile */
+        .music-grid, .videos-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        /* Cards */
+        .music-card, .video-card, .picture-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(204, 0, 0, 0.1);
+            border: 2px solid var(--gray);
+        }
+        
+        .music-card:hover, .video-card:hover, .picture-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(204, 0, 0, 0.2);
+            border-color: var(--primary-red);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .music-card:hover .card-image img,
+        .video-card:hover .card-image img,
+        .picture-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(204, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        
+        .card-image:hover .play-overlay {
+            opacity: 1;
+        }
+        
+        .play-overlay i {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+        
+        .card-content {
+            padding: 15px;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            color: var(--primary-red);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: 1px;
+        }
+        
+        .card-artist {
+            color: var(--black);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn {
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--black);
+        }
+        
+        .btn:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(204, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+            padding: 6px 12px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+        
+        /* Video Player Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2001;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .video-modal.active {
+            display: flex;
+        }
+        
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            background: black;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid var(--primary-red);
+            box-shadow: 0 10px 40px rgba(204, 0, 0, 0.3);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: black;
+        }
+        
+        .video-info {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 20px;
+            color: white;
+            text-align: center;
+            border-top: 2px solid var(--primary-red);
+        }
+        
+        .video-modal-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+        
+        .video-modal-artist {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .video-modal-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .video-modal-controls button {
+            background: rgba(204, 0, 0, 0.9);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .video-modal-controls button:hover {
+            background: rgba(153, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+        
+        /* Video Controls */
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+        
+        .video-container:hover .video-controls {
+            opacity: 1;
+        }
+        
+        .video-controls button {
+            background: rgba(204, 0, 0, 0.8);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .video-controls button:hover {
+            background: rgba(153, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+        
+        .video-progress {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .video-progress-bar {
+            height: 100%;
+            background: var(--primary-red);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .video-time {
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        /* Slideshow Styles */
+        .slideshow-container {
+            position: relative;
+            max-width: 800px;
+            margin: 30px auto;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 3px solid var(--primary-red);
+            box-shadow: 0 8px 25px rgba(204, 0, 0, 0.15);
+            background: var(--gray);
+            height: 400px;
+        }
+        
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: var(--gray);
+            padding: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .slide:hover img {
+            transform: scale(1.02);
+        }
+        
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .slideshow-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            z-index: 10;
+        }
+        
+        .slideshow-controls button {
+            background: rgba(204, 0, 0, 0.8);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .slideshow-controls button:hover {
+            background: rgba(153, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+        
+        .slideshow-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .dot.active {
+            background: var(--primary-red);
+            transform: scale(1.2);
+            border-color: white;
+        }
+        
+        .slideshow-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 0 10px;
+            flex-wrap: wrap;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+        
+        .slideshow-thumbnails::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .slideshow-thumbnails::-webkit-scrollbar-track {
+            background: var(--gray);
+            border-radius: 3px;
+        }
+        
+        .slideshow-thumbnails::-webkit-scrollbar-thumb {
+            background: var(--primary-red);
+            border-radius: 3px;
+        }
+        
+        .thumbnail {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            background: var(--gray);
+            flex-shrink: 0;
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--primary-red);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(204, 0, 0, 0.3);
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Fullscreen Image Modal */
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .fullscreen-modal.active {
+            display: flex;
+        }
+        
+        .fullscreen-content {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            background: black;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid var(--primary-red);
+            box-shadow: 0 10px 40px rgba(204, 0, 0, 0.3);
+        }
+        
+        .fullscreen-image {
+            width: 100%;
+            height: calc(90vh - 100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fullscreen-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .fullscreen-info {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 20px;
+            color: white;
+            text-align: center;
+            border-top: 2px solid var(--primary-red);
+        }
+        
+        .fullscreen-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+        
+        .fullscreen-description {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .fullscreen-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .fullscreen-controls button {
+            background: rgba(204, 0, 0, 0.9);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .fullscreen-controls button:hover {
+            background: rgba(153, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+        
+        .fullscreen-nav {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 10;
+        }
+        
+        .fullscreen-nav button {
+            background: rgba(204, 0, 0, 0.9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.3rem;
+        }
+        
+        .fullscreen-nav button:hover {
+            background: rgba(153, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* IMPROVED Music Player */
+        .player {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 15px;
+            border-top: 3px solid var(--primary-red);
+            z-index: 900;
+            box-shadow: 0 -5px 20px rgba(204, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100px;
+        }
+        
+        .player-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .player-image {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            background: var(--gray);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 3px solid var(--primary-red);
+            box-shadow: 0 3px 10px rgba(204, 0, 0, 0.2);
+        }
+        
+        .player-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .player-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .player-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-red);
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .player-artist {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+        }
+        
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 0 0 auto;
+        }
+        
+        .player-controls button {
+            background: var(--white);
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .player-controls button:hover {
+            background: var(--primary-red);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+        
+        .play-pause {
+            background: var(--primary-red) !important;
+            color: var(--white) !important;
+            width: 45px !important;
+            height: 45px !important;
+            font-size: 1.2rem !important;
+        }
+        
+        .play-pause:hover {
+            background: var(--dark-red) !important;
+            transform: scale(1.15) !important;
+        }
+        
+        .player-extra {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .player-time {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+        
+        .player-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .player-actions button {
+            background: transparent;
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-transform: uppercase;
+        }
+        
+        .player-actions button:hover {
+            background: var(--primary-red);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .player-actions .download-btn {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+        
+        .player-actions .download-btn:hover {
+            background: var(--dark-red);
+        }
+        
+        /* Progress bar visible on tap */
+        .progress-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: var(--gray);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--primary-red);
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 3px;
+        }
+        
+        .progress-bar:hover .progress {
+            background: var(--dark-red);
+        }
+        
+        .time-current, .time-total {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-red);
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 40px;
+            color: var(--white);
+        }
+        
+        .footer-logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+        
+        .footer-subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .footer-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.8rem;
+            margin-top: 15px;
+            font-weight: 400;
+        }
+        
+        /* Tablet Styles */
+        @media (min-width: 768px) {
+            body {
+                padding-top: 80px;
+                padding-bottom: 120px;
+            }
+            
+            .navbar {
+                padding: 15px 30px;
+            }
+            
+            .logo-main {
+                font-size: 2rem;
+            }
+            
+            .logo-subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .menu-toggle {
+                display: none;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .desktop-nav {
+                display: block;
+            }
+            
+            .desktop-nav ul {
+                display: flex;
+                list-style: none;
+                gap: 20px;
+                align-items: center;
+            }
+            
+            .desktop-nav a {
+                color: var(--primary-red);
+                text-decoration: none;
+                font-weight: 600;
+                padding: 8px 16px;
+                border-radius: 4px;
+                transition: all 0.3s;
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+            
+            .desktop-nav a:hover,
+            .desktop-nav a.active {
+                background-color: var(--primary-red);
+                color: var(--white);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(204, 0, 0, 0.2);
+            }
+            
+            .main-content {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .music-grid, .videos-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .commander-content {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            
+            .commander-image {
+                max-width: 300px;
+                height: 350px;
+            }
+            
+            .commander-image img {
+                height: 100%;
+            }
+            
+            .commander-info h3 {
+                text-align: left;
+            }
+            
+            .commander-title {
+                text-align: left;
+            }
+            
+            .slideshow-container {
+                height: 450px;
+            }
+            
+            .slide-caption {
+                font-size: 1.3rem;
+                padding: 20px 25px;
+            }
+            
+            .slideshow-controls button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .slideshow-thumbnails {
+                max-height: 90px;
+            }
+            
+            .thumbnail {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .fullscreen-image {
+                height: calc(90vh - 120px);
+            }
+            
+            .fullscreen-title {
+                font-size: 1.6rem;
+            }
+            
+            .player {
+                height: 120px;
+                padding: 20px;
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .player-main {
+                flex: 1;
+            }
+            
+            .player-extra {
+                flex: 1;
+                flex-direction: column;
+                align-items: flex-end;
+            }
+            
+            .player-image {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .player-title {
+                font-size: 1.1rem;
+            }
+            
+            .player-artist {
+                font-size: 1rem;
+            }
+            
+            .player-controls button {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+            
+            .play-pause {
+                width: 50px !important;
+                height: 50px !important;
+                font-size: 1.3rem !important;
+            }
+        }
+        
+        /* Desktop Styles */
+        @media (min-width: 1024px) {
+            .music-grid, .videos-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+            
+            .commander-image {
+                max-width: 350px;
+                height: 400px;
+            }
+            
+            .slideshow-container {
+                height: 500px;
+                max-width: 900px;
+            }
+            
+            .slideshow-thumbnails {
+                max-height: 100px;
+            }
+            
+            .thumbnail {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .fullscreen-content {
+                max-width: 1000px;
+            }
+            
+            .fullscreen-nav button {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .player {
+                height: 130px;
+                padding: 25px;
+            }
+            
+            .player-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .player-title {
+                font-size: 1.2rem;
+            }
+            
+            .player-artist {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Large Desktop */
+        @media (min-width: 1200px) {
+            .music-grid, .videos-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .slideshow-container {
+                height: 550px;
+                max-width: 1000px;
+            }
+            
+            .slideshow-thumbnails {
+                max-height: 110px;
+            }
+            
+            .thumbnail {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .player {
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-main">TEAM ZALE</div>
+                    <div class="logo-subtitle">PA MUFULIRA</div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#commander">Commander</a></li>
+                    <li><a href="#music">Music</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#pictures">Pictures</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div class="nav-menu" id="navMenu">
+            <ul class="nav-links">
+                <li><a href="#" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#commander"><i class="fas fa-crown"></i> Commander</a></li>
+                <li><a href="#music"><i class="fas fa-music"></i> Music</a></li>
+                <li><a href="#videos"><i class="fas fa-film"></i> Videos</a></li>
+                <li><a href="#pictures"><i class="fas fa-images"></i> Pictures</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Commander Kasanda Mwansa Section -->
+        <section id="commander" class="commander-section">
+            <h2 class="section-title"><i class="fas fa-crown"></i> COMMANDER KAS MAN</h2>
+            <div class="commander-content">
+                <div class="commander-image">
+                    <img src="https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144327/commander_ysspzl.jpg" alt="Commander Kasanda Mwansa" id="commanderImg">
+                </div>
+                <div class="commander-info">
+                    <h3>KASANDA MWANSA</h3>
+                    <div class="commander-title">COMMANDER OF TEAM ZALE PA MUFULIRA</div>
+                    <div class="commander-description">
+                        <p>Kasanda Mwansa, known as Commander Kas Man</p>
+                    </div>
+                    <div class="commander-quote">
+                        "Team Zale isn't just a crew, it's a family. We rise together, we win together, we represent Mufulira together."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Music Section -->
+        <section id="music">
+            <h2 class="section-title"><i class="fas fa-music"></i> TEAM ZALE MUSIC</h2>
+            <div class="music-grid" id="musicGrid"></div>
+        </section>
+
+        <!-- Music Videos Section -->
+        <section id="videos">
+            <h2 class="section-title"><i class="fas fa-film"></i> TEAM ZALE VIDEOS</h2>
+            <div class="videos-grid" id="videosGrid"></div>
+        </section>
+
+        <!-- Pictures Section with Slideshow -->
+        <section id="pictures">
+            <h2 class="section-title"><i class="fas fa-images"></i> TEAM ZALE PICTURES</h2>
+            
+            <div class="slideshow-container">
+                <div class="slideshow" id="slideshow">
+                    <!-- Slides will be inserted here by JavaScript -->
+                </div>
+                
+                <div class="slideshow-controls">
+                    <button id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+                    <button id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="slideshow-dots" id="slideshowDots">
+                    <!-- Dots will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="slideshow-thumbnails" id="slideshowThumbnails">
+                <!-- Thumbnails will be inserted here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <div class="video-modal-controls">
+                <button id="closeVideo"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="video-container">
+                <video id="modalVideo" controls>
+                    <!-- Video source will be set dynamically -->
+                </video>
+                <div class="video-controls">
+                    <button id="videoPlayPause"><i class="fas fa-play"></i></button>
+                    <div class="video-progress" id="videoProgress">
+                        <div class="video-progress-bar" id="videoProgressBar"></div>
+                    </div>
+                    <div class="video-time" id="videoTime">0:00 / 0:00</div>
+                    <button id="videoFullscreen"><i class="fas fa-expand"></i></button>
+                </div>
+            </div>
+            
+            <div class="video-info">
+                <div class="video-modal-title" id="videoModalTitle"></div>
+                <div class="video-modal-artist" id="videoModalArtist"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image Modal -->
+    <div class="fullscreen-modal" id="fullscreenModal">
+        <div class="fullscreen-content">
+            <div class="fullscreen-controls">
+                <button id="closeFullscreen"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="fullscreen-nav">
+                <button id="prevFullscreen"><i class="fas fa-chevron-left"></i></button>
+                <button id="nextFullscreen"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="fullscreen-image" id="fullscreenImage">
+                <!-- Fullscreen image will be inserted here -->
+            </div>
+            
+            <div class="fullscreen-info">
+                <div class="fullscreen-title" id="fullscreenTitle"></div>
+                <div class="fullscreen-description" id="fullscreenDescription"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">TEAM ZALE</div>
+        <div class="footer-subtitle">PA MUFULIRA</div>
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#commander">Commander</a>
+            <a href="#music">Music</a>
+            <a href="#videos">Videos</a>
+            <a href="#pictures">Pictures</a>
+        </div>
+        <div class="copyright">
+            &copy; 2025 TEAM ZALE PA MUFULIRA. ALL RIGHTS RESERVED. DEVELOPED BY GeeTech
+        </div>
+    </footer>
+
+    <!-- IMPROVED Music Player -->
+    <div class="player" id="player">
+        <div class="player-main">
+            <div class="player-info">
+                <div class="player-image">
+                    <img src="" alt="" id="playerCover">
+                    <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--primary-red);color:white;font-family:'Archivo Black', sans-serif;font-size:1.5rem;">
+                        TZ
+                    </div>
+                </div>
+                <div class="player-details">
+                    <div class="player-title" id="playerTitle">No Track Playing</div>
+                    <div class="player-artist" id="playerArtist">Team Zale</div>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button id="prevBtn" title="Previous"><i class="fas fa-step-backward"></i></button>
+                <button class="play-pause" id="playBtn" title="Play/Pause"><i class="fas fa-play"></i></button>
+                <button id="nextBtn" title="Next"><i class="fas fa-step-forward"></i></button>
+            </div>
+        </div>
+        
+        <div class="player-extra">
+            <div class="progress-container">
+                <div class="time-current" id="currentTime">0:00</div>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="time-total" id="totalTime">0:00</div>
+            </div>
+            
+            <div class="player-actions">
+                <button id="downloadPlayerBtn" class="download-btn" title="Download Song">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+<script>
+    // Team Zale Images for Slideshow - ALL with "TEAM ZALI PA MUFULIRA" description
+    const TEAM_ZALE_IMAGES = [
+       {
+            id: '1',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766135110/TEAM_ZALI_mujrze.jpg'
+        },
+        {
+            id: '2',
+            title: 'TEAM ZALE',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766135109/601334605_122246992682163188_5584696155624130867_n_adogag.jpg'
+        },
+        {
+            id: '3',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766135108/TEAM_ZALI1_yxq26i.jpg'
+        },
+        {
+            id: '4',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766135108/TEAM_TEAM1_o9aipd.jpg'
+        },
+        {
+            id: '5',
+            title: 'TEAM NI ZALE',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766135107/TEAM_TEAM_dwxock.jpg'
+        },
+        // New images added from the list - ALL with "TEAM ZALI PA MUFULIRA" description
+        {
+            id: '6',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144329/592107271_122244933164163188_1466629675024725639_n_iyzzks.jpg'
+        },
+        {
+            id: '7',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144329/593115262_122244933494163188_5440791640118151768_n_bepz6d.jpg'
+        },
+        {
+            id: '8',
+            title: 'TEAM ZALE G',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144326/581931794_122242320776163188_8932238516063180435_n_dubvsg.jpg'
+        },
+        {
+            id: '9',
+            title: 'COMMANDER KAS MAN',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144327/commander_ysspzl.jpg'
+        },
+        {
+            id: '10',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144326/584274697_122243041028163188_953949181932910501_n_pyamnm.jpg'
+        },
+        {
+            id: '11',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144327/593421963_122244800168163188_5819579676383398025_n_kyzijf.jpg'
+        },
+        {
+            id: '12',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144326/584402366_122242913522163188_3857926776002544609_n_jigpn1.jpg'
+        },
+        {
+            id: '13',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144326/584026152_122243041322163188_8404204223532762152_n_sl5iwn.jpg'
+        },
+        {
+            id: '14',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144311/581787156_122242319906163188_3478172811059286991_n_yub4a2.jpg'
+        },
+        {
+            id: '15',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144311/580899438_122241825722163188_6249516213489064790_n_hcjqt1.jpg'
+        },
+        {
+            id: '16',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144311/564604447_122238276758163188_6570383032980500117_n_ula5e4.jpg'
+        },
+        {
+            id: '17',
+            title: 'TEAM ZALE',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144310/566206858_122239059272163188_190747720885331555_n_qgeff8.jpg'
+        },
+        {
+            id: '18',
+            title: 'TEAM ZALE',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144310/579387844_122241825362163188_264484352952782644_n_exldnw.jpg'
+        },
+        {
+            id: '19',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144251/562154660_122237954516163188_8165889919496862936_n_abaal7.jpg'
+        },
+        {
+            id: '20',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144204/557052927_122236792808163188_3675509725063819964_n_exvhaf.jpg'
+        },
+        {
+            id: '21',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144187/556401757_122235948248163188_5655403704461046626_n_o69mlb.jpg'
+        },
+        {
+            id: '22',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144187/556542517_122236146056163188_2160895965349204592_n_ntouya.jpg'
+        },
+        {
+            id: '23',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144186/555871052_122235948446163188_6924342381617685696_n_o6iwwg.jpg'
+        },
+        {
+            id: '24',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144186/555513050_122235868238163188_1568902774514187147_n_dtgbaj.jpg'
+        },
+        {
+            id: '25',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766144186/555599089_122235942002163188_2481409834996267363_n_hvy8vh.jpg'
+        },
+        {
+            id: '26',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143970/550464109_122235209096163188_2907726816964517270_n_bpxeku.jpg'
+        },
+        {
+            id: '27',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143934/542958395_122232819914163188_7898332028018043200_n_zedzp3.jpg'
+        },
+        {
+            id: '28',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143935/547179016_122234315822163188_5736402150956300174_n_exd3al.jpg'
+        },
+        {
+            id: '29',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143934/543418486_122232668978163188_8631499939655251910_n_gasohj.jpg'
+        },
+        {
+            id: '30',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143933/541433157_122232264944163188_4101555424118733279_n_xkq5tc.jpg'
+        },
+        {
+            id: '31',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143932/537472404_122230720532163188_3034301427502353607_n_erofmj.jpg'
+        },
+        {
+            id: '32',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143933/541658827_122232164114163188_7859025573112358950_n_p8wxgp.jpg'
+        },
+        {
+            id: '33',
+            title: 'TEAM ZALE',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143933/540047150_122231568578163188_6465335194996565179_n_g8xbjh.jpg'
+        },
+        {
+            id: '34',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143931/537064958_122230789298163188_5297200229043832668_n_uhqreu.jpg'
+        },
+        {
+            id: '35',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143916/536676747_122230601624163188_6897230641341050788_n_fgqgkx.jpg'
+        },
+        {
+            id: '36',
+            title: 'TEAM ZALE',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143884/535558939_122230285346163188_2616660096837683792_n_qcoexw.jpg'
+        },
+        {
+            id: '37',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143883/536132551_122230286816163188_1549956320355621004_n_qs8zgl.jpg'
+        },
+        {
+            id: '38',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143882/536198425_122230291154163188_4540291817830956010_n_tczosh.jpg'
+        },
+        {
+            id: '39',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143881/535848500_122229801482163188_6364188949151731757_n_feptbe.jpg'
+        },
+        {
+            id: '40',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143881/535787020_122230285148163188_4218166618180709185_n_ksgtch.jpg'
+        },
+        {
+            id: '41',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143880/535551770_122230128428163188_2734649762729117112_n_wcg6t1.jpg'
+        },
+        {
+            id: '42',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143867/535429348_122230285046163188_1660043855241291761_n_ifz0vj.jpg'
+        },
+        {
+            id: '43',
+            title: 'TEAM ZALE',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143821/533938616_122229522416163188_1557476310532339499_n_rpujw4.jpg'
+        },
+        {
+            id: '44',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143815/532258570_122229529220163188_1663498174309344394_n_fremf1.jpg'
+        },
+        {
+            id: '45',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143814/530860798_122228713040163188_5854795719628217309_n_wtpzw1.jpg'
+        },
+        {
+            id: '46',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143800/529374992_122228392304163188_7493127043260744396_n_fzwz2y.jpg'
+        },
+        {
+            id: '47',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143769/491932174_122209538522163188_6513482335886744178_n_mx3zqn.jpg'
+        },
+        {
+            id: '48',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143769/491935104_122209993448163188_1015553127116041330_n_sxdy3i.jpg'
+        },
+        {
+            id: '49',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143769/491933390_122209783790163188_5426842199950879308_n_p6ttsd.jpg'
+        },
+        {
+            id: '50',
+            title: 'TEAM ZALE',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143769/493713152_122211040040163188_9094526287091147625_n_sxq35c.jpg'
+        },
+        {
+            id: '51',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143769/491984140_122209785284163188_7698116551266886726_n_n44cfq.jpg'
+        },
+        {
+            id: '52',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143768/486116675_122204255312163188_2573456061730818364_n_ijmfbn.jpg'
+        },
+        {
+            id: '53',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143768/491470863_122209335068163188_7119505414921781320_n_rrazjp.jpg'
+        },
+        {
+            id: '54',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143768/488196710_122205711584163188_3548166664622543669_n_kjxlbq.jpg'
+        },
+        {
+            id: '55',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143768/491884455_122209334720163188_6185831818140103902_n_dyoseu.jpg'
+        },
+        {
+            id: '56',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143768/482326713_122200361978163188_8876484541152329680_n_lfsuvd.jpg'
+        },
+        {
+            id: '57',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143768/488052974_122205675770163188_215353132360491149_n_azdlqq.jpg'
+        },
+        {
+            id: '58',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143767/482119235_122200918346163188_8810689069143724016_n_y4otk9.jpg'
+        },
+        {
+            id: '59',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143767/482317558_122200957262163188_7257101812962272381_n_j2wgey.jpg'
+        },
+        {
+            id: '60',
+            title: 'TEAM ZALE ',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143767/481774458_122198655512163188_4893404326776689020_n_pm0tos.jpg'
+        },
+        {
+            id: '61',
+            title: 'JESSIE ABASHITINA',
+            description: 'TEAM ZALI PA MUFULIRA',
+            image_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766142409/Jessie_lurdtr.jpg'
+        }
+    ];
+
+    // Music Data - Jessie Song
+    const tracks = [
+        {
+            id: '1',
+            title: ' BA ZALE (Prod By Ice Pac)',
+            artist: 'JESSIE FEAT. JUNIOR SUPER  ',
+            duration: '3:45',
+            audio_url: 'https://res.cloudinary.com/dmi9cbt3x/video/upload/v1766140565/Jessie-ft-Junior-Super-Ba-Zale-Prod-By-Ice-Pac_b11o4j.mp3',
+            cover_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766143934/542958395_122232819914163188_7898332028018043200_n_zedzp3.jpg',
+            filename: 'Jessie-ft-Junior-Super-Ba-Zale-Prod-By-Ice-Pac.mp3'
+        }
+    ];
+
+    // Video Data - Add Jessie video
+    const videos = [
+        {
+            id: '1',
+            title: 'TEAM NI ZALE',
+            artist: 'TEAM ZALE ',
+            duration: '3:45',
+            video_url: 'https://res.cloudinary.com/dmi9cbt3x/video/upload/v1766148159/FDownloader.Net_AQMebH-0wOpjMG-wOsg44JItnHP381ACIkQnx5hhsl7V0DQK8inXQPwS84l-H1i5fgGcoRSyTpx8sKLdZYU78LrRma7jSsNn6ghYXHfcVsIOyQ_720p__HD_s1x4kq.mp4',
+            cover_url: 'https://res.cloudinary.com/dmi9cbt3x/image/upload/v1766135109/601334605_122246992682163188_5584696155624130867_n_adogag.jpg',
+            type: 'music-video'
+        }
+      
+    ];
+
+    // Current State
+    let currentTrackIndex = 0;
+    let currentSlideIndex = 0;
+    let isPlaying = false;
+    let slideInterval;
+    
+    // Audio player elements
+    const audioPlayer = document.getElementById('audioPlayer');
+    const playBtn = document.getElementById('playBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerArtist = document.getElementById('playerArtist');
+    const playerCover = document.getElementById('playerCover');
+    const progress = document.getElementById('progress');
+    const progressBar = document.getElementById('progressBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalTimeEl = document.getElementById('totalTime');
+    const downloadPlayerBtn = document.getElementById('downloadPlayerBtn');
+
+    // Video player elements
+    const videoModal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const closeVideoBtn = document.getElementById('closeVideo');
+    const videoPlayPauseBtn = document.getElementById('videoPlayPause');
+    const videoProgress = document.getElementById('videoProgress');
+    const videoProgressBar = document.getElementById('videoProgressBar');
+    const videoTimeEl = document.getElementById('videoTime');
+    const videoFullscreenBtn = document.getElementById('videoFullscreen');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoModalArtist = document.getElementById('videoModalArtist');
+
+    // Mobile Menu Elements
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const desktopNavLinks = document.querySelectorAll('.desktop-nav a');
+
+    // Slideshow Elements
+    const slideshow = document.getElementById('slideshow');
+    const slideshowDots = document.getElementById('slideshowDots');
+    const slideshowThumbnails = document.getElementById('slideshowThumbnails');
+    const prevSlideBtn = document.getElementById('prevSlide');
+    const nextSlideBtn = document.getElementById('nextSlide');
+
+    // Fullscreen Modal Elements
+    const fullscreenModal = document.getElementById('fullscreenModal');
+    const closeFullscreenBtn = document.getElementById('closeFullscreen');
+    const prevFullscreenBtn = document.getElementById('prevFullscreen');
+    const nextFullscreenBtn = document.getElementById('nextFullscreen');
+    const fullscreenImage = document.getElementById('fullscreenImage');
+    const fullscreenTitle = document.getElementById('fullscreenTitle');
+    const fullscreenDescription = document.getElementById('fullscreenDescription');
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        renderMusic();
+        renderVideos();
+        renderSlideshow();
+        setupEventListeners();
+        loadPlayer();
+        setupMobileMenu();
+        startSlideshow();
+        setupFullscreenModal();
+        setupVideoModal();
+    });
+
+    function setupMobileMenu() {
+        // Toggle mobile menu
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (link.hash === '#commander' || link.hash === '#music' || 
+                    link.hash === '#videos' || link.hash === '#pictures') {
+                    e.preventDefault();
+                    const targetId = link.hash.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // Close mobile menu
+                        menuToggle.classList.remove('active');
+                        navMenu.classList.remove('active');
+                        
+                        // Update active links
+                        updateActiveLinks(link.hash);
+                        
+                        // Scroll to section
+                        setTimeout(() => {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        // Desktop nav links
+        desktopNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (link.hash) {
+                    e.preventDefault();
+                    const targetId = link.hash.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        updateActiveLinks(link.hash);
+                        
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Update active link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['commander', 'music', 'videos', 'pictures'];
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const offsetTop = element.offsetTop;
+                    const offsetBottom = offsetTop + element.offsetHeight;
+                    
+                    if (scrollPosition >= offsetTop && scrollPosition < offsetBottom) {
+                        updateActiveLinks(`#${section}`);
+                    }
+                }
+            });
+        });
+    }
+
+    function setupFullscreenModal() {
+        // Close modal
+        closeFullscreenBtn.addEventListener('click', () => {
+            fullscreenModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Previous image in fullscreen
+        prevFullscreenBtn.addEventListener('click', () => {
+            currentSlideIndex = (currentSlideIndex - 1 + TEAM_ZALE_IMAGES.length) % TEAM_ZALE_IMAGES.length;
+            updateSlideshow();
+            showFullscreenImage(currentSlideIndex);
+        });
+
+        // Next image in fullscreen
+        nextFullscreenBtn.addEventListener('click', () => {
+            currentSlideIndex = (currentSlideIndex + 1) % TEAM_ZALE_IMAGES.length;
+            updateSlideshow();
+            showFullscreenImage(currentSlideIndex);
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && fullscreenModal.classList.contains('active')) {
+                fullscreenModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close modal when clicking outside image
+        fullscreenModal.addEventListener('click', (e) => {
+            if (e.target === fullscreenModal) {
+                fullscreenModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    }
+
+    function setupVideoModal() {
+        // Close modal
+        closeVideoBtn.addEventListener('click', () => {
+            closeVideoPlayer();
+        });
+
+        // Video play/pause
+        videoPlayPauseBtn.addEventListener('click', () => {
+            if (modalVideo.paused) {
+                modalVideo.play();
+                videoPlayPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                modalVideo.pause();
+                videoPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        });
+
+        // Video progress
+        videoProgress.addEventListener('click', (e) => {
+            const rect = videoProgress.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            modalVideo.currentTime = percent * modalVideo.duration;
+            updateVideoProgress();
+        });
+
+        // Video fullscreen
+        videoFullscreenBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                modalVideo.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+                videoFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            } else {
+                document.exitFullscreen();
+                videoFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            }
+        });
+
+        // Video time update
+        modalVideo.addEventListener('timeupdate', updateVideoProgress);
+        
+        // Video play/pause state
+        modalVideo.addEventListener('play', () => {
+            videoPlayPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        });
+        
+        modalVideo.addEventListener('pause', () => {
+            videoPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        });
+        
+        // Video ended
+        modalVideo.addEventListener('ended', () => {
+            videoPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        });
+
+        // Close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+                closeVideoPlayer();
+            }
+        });
+
+        // Close when clicking outside
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                closeVideoPlayer();
+            }
+        });
+
+        // Fullscreen change
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                videoFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            }
+        });
+    }
+
+    function updateVideoProgress() {
+        if (modalVideo.duration) {
+            const percent = (modalVideo.currentTime / modalVideo.duration) * 100;
+            videoProgressBar.style.width = `${percent}%`;
+            
+            const currentTime = formatTime(modalVideo.currentTime);
+            const duration = formatTime(modalVideo.duration);
+            videoTimeEl.textContent = `${currentTime} / ${duration}`;
+        }
+    }
+
+    function openVideoPlayer(video) {
+        // Pause music player if playing
+        if (!audioPlayer.paused) {
+            audioPlayer.pause();
+            isPlaying = false;
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        }
+        
+        // Set video source and info
+        modalVideo.src = video.video_url;
+        videoModalTitle.textContent = video.title;
+        videoModalArtist.textContent = video.artist;
+        
+        // Reset video state
+        modalVideo.currentTime = 0;
+        videoPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        videoProgressBar.style.width = '0%';
+        videoTimeEl.textContent = '0:00 / 0:00';
+        
+        // Show modal
+        videoModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Try to play video
+        modalVideo.play().then(() => {
+            videoPlayPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        }).catch(err => {
+            console.log('Video autoplay failed:', err);
+        });
+    }
+
+    function closeVideoPlayer() {
+        modalVideo.pause();
+        modalVideo.src = '';
+        videoModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    function showFullscreenImage(index) {
+        const image = TEAM_ZALE_IMAGES[index];
+        fullscreenImage.innerHTML = `
+            <img src="${image.image_url}" alt="${image.title}"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMDAwIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmNoaXZvIEJsYWNrIiBmb250LXNpemU9IjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQ0MwMDAwIj5URUFNIFpBTEU8L3RleHQ+PHRleHQgeD0iNTAlIiB5PSI2MCUiIGZvbnQtZmFtaWx5PSJPc3dhbGQiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNGRkYiPiR7aW1hZ2UudGl0bGV9PC90ZXh0Pjwvc3ZnPg=='">
+        `;
+        fullscreenTitle.textContent = image.title;
+        fullscreenDescription.textContent = image.description;
+    }
+
+    function openFullscreenImage(index) {
+        currentSlideIndex = index;
+        updateSlideshow();
+        showFullscreenImage(index);
+        fullscreenModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        clearInterval(slideInterval); // Pause slideshow when fullscreen
+    }
+
+    function updateActiveLinks(hash) {
+        // Update mobile nav links
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === hash || (hash === '#' && link.getAttribute('href') === '#')) {
+                link.classList.add('active');
+            }
+        });
+
+        // Update desktop nav links
+        desktopNavLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === hash || (hash === '#' && link.getAttribute('href') === '#')) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    function renderMusic() {
+        const musicGrid = document.getElementById('musicGrid');
+        musicGrid.innerHTML = tracks.map(track => `
+            <div class="music-card">
+                <div class="card-image">
+                    <img src="${track.cover_url}" alt="${track.title}" loading="lazy">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">${track.title}</div>
+                    <div class="card-artist">${track.artist}</div>
+                    <div class="card-actions">
+                        <button class="btn play-btn" data-id="${track.id}">
+                            <i class="fas fa-play"></i> Play
+                        </button>
+                        <button class="btn btn-secondary download-track-btn" data-url="${track.audio_url}" data-filename="${track.filename}">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderVideos() {
+        const videosGrid = document.getElementById('videosGrid');
+        videosGrid.innerHTML = videos.map(video => `
+            <div class="video-card">
+                <div class="card-image">
+                    <img src="${video.cover_url}" alt="${video.title}" loading="lazy">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">${video.title}</div>
+                    <div class="card-artist">${video.artist}</div>
+                    <div class="card-actions">
+                        <button class="btn video-btn" data-id="${video.id}">
+                            <i class="fas fa-play"></i> Watch
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderSlideshow() {
+        // Clear previous content
+        slideshow.innerHTML = '';
+        slideshowDots.innerHTML = '';
+        slideshowThumbnails.innerHTML = '';
+        
+        // Create slides
+        TEAM_ZALE_IMAGES.forEach((image, index) => {
+            // Create slide
+            const slide = document.createElement('div');
+            slide.className = `slide ${index === 0 ? 'active' : ''}`;
+            slide.dataset.index = index;
+            slide.innerHTML = `
+                <img src="${image.image_url}" alt="${image.title}" 
+                     onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjVGNkY3Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmNoaXZvIEJsYWNrIiBmb250LXNpemU9IjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQ0MwMDAwIj5URUFNIFpBTEU8L3RleHQ+PHRleHQgeD0iNTAlIiB5PSI2MCUiIGZvbnQtZmFtaWx5PSJPc3dhbGQiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMDAiPiR7aW1hZ2UudGl0bGV9PC90ZXh0Pjwvc3ZnPg=='">
+                <div class="slide-caption">${image.title}</div>
+            `;
+            slideshow.appendChild(slide);
+            
+            // Add click event to open fullscreen
+            slide.addEventListener('click', () => {
+                openFullscreenImage(index);
+            });
+            
+            // Create dot
+            const dot = document.createElement('div');
+            dot.className = `dot ${index === 0 ? 'active' : ''}`;
+            dot.dataset.index = index;
+            slideshowDots.appendChild(dot);
+            
+            // Create thumbnail
+            const thumbnail = document.createElement('div');
+            thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+            thumbnail.dataset.index = index;
+            thumbnail.innerHTML = `
+                <img src="${image.image_url}" alt="${image.title}" 
+                     onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzAiIGhlaWdodD0iNzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0Y1RjZGNyIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNDQzAwMDAiPlQ8L3RleHQ+PC9zdmc+'">
+            `;
+            slideshowThumbnails.appendChild(thumbnail);
+            
+            // Add click event to thumbnail
+            thumbnail.addEventListener('click', () => {
+                goToSlide(index);
+            });
+            
+            // Add click event to dot
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+            });
+        });
+    }
+
+    function startSlideshow() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+            nextSlide();
+        }, 5000); // Change slide every 5 seconds
+    }
+
+    function goToSlide(index) {
+        currentSlideIndex = index;
+        updateSlideshow();
+        startSlideshow(); // Reset the interval
+    }
+
+    function prevSlide() {
+        currentSlideIndex = (currentSlideIndex - 1 + TEAM_ZALE_IMAGES.length) % TEAM_ZALE_IMAGES.length;
+        updateSlideshow();
+        startSlideshow(); // Reset the interval
+    }
+
+    function nextSlide() {
+        currentSlideIndex = (currentSlideIndex + 1) % TEAM_ZALE_IMAGES.length;
+        updateSlideshow();
+        startSlideshow(); // Reset the interval
+    }
+
+    function updateSlideshow() {
+        // Update slides
+        const slides = document.querySelectorAll('.slide');
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlideIndex);
+        });
+        
+        // Update dots
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlideIndex);
+        });
+        
+        // Update thumbnails
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        thumbnails.forEach((thumbnail, index) => {
+            thumbnail.classList.toggle('active', index === currentSlideIndex);
+        });
+    }
+
+    function setupEventListeners() {
+        // Play buttons
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.play-btn')) {
+                const btn = e.target.closest('.play-btn');
+                const trackId = btn.dataset.id;
+                playTrackById(trackId);
+            }
+            
+            if (e.target.closest('.video-btn')) {
+                const btn = e.target.closest('.video-btn');
+                const videoId = btn.dataset.id;
+                const video = videos.find(v => v.id === videoId);
+                if (video) {
+                    openVideoPlayer(video);
+                }
+            }
+            
+            if (e.target.closest('.download-track-btn')) {
+                const btn = e.target.closest('.download-track-btn');
+                const audioUrl = btn.dataset.url;
+                const filename = btn.dataset.filename;
+                downloadFile(audioUrl, filename);
+            }
+        });
+
+        // Player controls
+        playBtn.addEventListener('click', togglePlay);
+        prevBtn.addEventListener('click', playPrev);
+        nextBtn.addEventListener('click', playNext);
+        
+        // Download button in player
+        downloadPlayerBtn.addEventListener('click', () => {
+            const track = tracks[currentTrackIndex];
+            downloadFile(track.audio_url, track.filename);
+        });
+
+        // Slideshow controls
+        prevSlideBtn.addEventListener('click', () => {
+            prevSlide();
+        });
+        
+        nextSlideBtn.addEventListener('click', () => {
+            nextSlide();
+        });
+
+        // Progress bar
+        progressBar.addEventListener('click', (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            audioPlayer.currentTime = percent * audioPlayer.duration;
+            updateProgress();
+        });
+
+        // Audio events
+        audioPlayer.addEventListener('timeupdate', updateProgress);
+        audioPlayer.addEventListener('ended', playNext);
+        audioPlayer.addEventListener('loadedmetadata', updateTotalTime);
+        audioPlayer.addEventListener('canplay', updateTotalTime);
+        
+        // Pause slideshow when hovering
+        slideshow.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        slideshow.addEventListener('mouseleave', () => {
+            if (!fullscreenModal.classList.contains('active') && !videoModal.classList.contains('active')) {
+                startSlideshow();
+            }
+        });
+    }
+
+    function downloadFile(url, filename) {
+        // Create a temporary link element
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename || 'Team-Zale-Music.mp3';
+        link.target = '_blank';
+        
+        // Append to body, click, and remove
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Show download notification
+        showNotification('Download started!');
+    }
+
+    function showNotification(message) {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--primary-red);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            z-index: 3000;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+            box-shadow: 0 5px 15px rgba(204, 0, 0, 0.3);
+        `;
+        
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        // Remove notification after 3 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 3000);
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function updateTotalTime() {
+        if (audioPlayer.duration && !isNaN(audioPlayer.duration)) {
+            totalTimeEl.textContent = formatTime(audioPlayer.duration);
+        }
+    }
+
+    function updateProgress() {
+        if (audioPlayer.duration) {
+            const percent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            progress.style.width = `${percent}%`;
+            currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+            
+            if (!totalTimeEl.textContent || totalTimeEl.textContent === '0:00') {
+                updateTotalTime();
+            }
+        }
+    }
+
+    function loadPlayer() {
+        if (tracks.length > 0) {
+            const track = tracks[0];
+            playerTitle.textContent = track.title;
+            playerArtist.textContent = track.artist;
+            playerCover.src = track.cover_url;
+            audioPlayer.src = track.audio_url;
+            
+            // Set up audio event listeners for this track
+            audioPlayer.addEventListener('loadedmetadata', updateTotalTime);
+        }
+    }
+
+    function playTrackById(trackId) {
+        const index = tracks.findIndex(t => t.id === trackId);
+        if (index !== -1) {
+            currentTrackIndex = index;
+            playCurrentTrack();
+        }
+    }
+
+    function playCurrentTrack() {
+        const track = tracks[currentTrackIndex];
+        playerTitle.textContent = track.title;
+        playerArtist.textContent = track.artist;
+        playerCover.src = track.cover_url;
+        audioPlayer.src = track.audio_url;
+        
+        audioPlayer.play().then(() => {
+            isPlaying = true;
+            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            // Close mobile menu when playing on mobile
+            if (window.innerWidth < 768) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        }).catch(console.error);
+    }
+
+    function togglePlay() {
+        if (!audioPlayer.src) {
+            playCurrentTrack();
+            return;
+        }
+        
+        if (isPlaying) {
+            audioPlayer.pause();
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        } else {
+            audioPlayer.play().then(() => {
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            });
+        }
+        isPlaying = !isPlaying;
+    }
+
+    function playPrev() {
+        // Since we only have one song, just restart it
+        audioPlayer.currentTime = 0;
+        audioPlayer.play();
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        isPlaying = true;
+    }
+
+    function playNext() {
+        // Since we only have one song, just restart it
+        audioPlayer.currentTime = 0;
+        audioPlayer.play();
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        isPlaying = true;
+    }
+</script>
+</body>
+</html>
